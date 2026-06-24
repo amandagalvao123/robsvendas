@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robs · Vendas Salão x Delivery · Abr/2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --roxo:#2D204E; --roxo2:#282048; --roxo-cl:#5B4A8A; --lilas:#8B7CB8;
+  --deliv:#7C5CD6; --salao:#F2A93B; --verde:#3FA66A; --vermelho:#D9534F;
+  --bg:#F5F4F8; --card:#FFFFFF; --txt:#2A2440; --txt2:#6E6788; --linha:#EAE7F2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--roxo) 0%,var(--roxo2) 60%,#1d1638 100%);color:#fff;padding:34px 0 30px;margin-bottom:0}
+.head-inner{max-width:1180px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.brand .logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#9B85E0,#6C4FC4);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-1px;box-shadow:0 4px 14px rgba(124,92,214,.4)}
+.brand small{display:block;color:#C9BEE8;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600}
+.brand strong{font-size:15px;font-weight:700}
+h1{font-size:27px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:#C9BEE8;font-size:14px}
+.sub b{color:#fff}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:6px 13px;border-radius:20px;font-size:12.5px;color:#E8E2F7}
+.tag b{color:#fff}
+
+/* AVISO */
+.aviso{background:#FFF6E5;border:1px solid #F0D38A;border-left:4px solid var(--salao);border-radius:10px;padding:13px 16px;margin:22px 0 4px;font-size:13.5px;color:#6B5418;display:flex;gap:11px;align-items:flex-start}
+.aviso b{color:#5a4410}
+.aviso .ic{font-size:17px;flex-shrink:0}
+
+/* SECTIONS */
+section{margin-top:34px}
+.s-title{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--roxo-cl);margin-bottom:15px;display:flex;align-items:center;gap:10px}
+.s-title::after{content:"";flex:1;height:1px;background:var(--linha)}
+
+/* KPI GRID */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.kpi{background:var(--card);border-radius:14px;padding:20px 18px;border:1px solid var(--linha);box-shadow:0 1px 3px rgba(45,32,78,.04);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--roxo)}
+.kpi.k-salao::before{background:var(--salao)}
+.kpi.k-deliv::before{background:var(--deliv)}
+.kpi.k-total::before{background:var(--roxo)}
+.kpi.k-tm::before{background:var(--verde)}
+.kpi .lab{font-size:11.5px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.kpi .val{font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--txt)}
+.kpi .val small{font-size:14px;font-weight:600;color:var(--txt2)}
+.kpi .sub2{font-size:12px;color:var(--txt2);margin-top:5px}
+.kpi .sub2 b{color:var(--verde)}
+
+/* SPLIT */
+.split{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:stretch}
+.card{background:var(--card);border-radius:14px;padding:22px;border:1px solid var(--linha);box-shadow:0 1px 3px rgba(45,32,78,.04)}
+.card h3{font-size:15px;font-weight:700;margin-bottom:4px;color:var(--txt)}
+.card .cap{font-size:12.5px;color:var(--txt2);margin-bottom:16px}
+.donut-wrap{position:relative;height:210px}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.donut-center .dc-lab{font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:1px}
+.donut-center .dc-val{font-size:23px;font-weight:800;color:var(--txt);letter-spacing:-1px}
+.legend{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.lg{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:10px;background:var(--bg)}
+.lg .l{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600}
+.lg .dot{width:11px;height:11px;border-radius:3px}
+.lg .r{text-align:right}
+.lg .r .v{font-size:14px;font-weight:800}
+.lg .r .p{font-size:11.5px;color:var(--txt2)}
+
+.chart-box{height:300px;position:relative}
+.chart-box.tall{height:330px}
+
+/* metodologia */
+.metodo{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:18px 22px;margin-top:16px}
+.metodo .mt{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--roxo-cl);margin-bottom:11px}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flow .box{flex:1;min-width:150px;background:var(--bg);border-radius:10px;padding:13px 15px;text-align:center}
+.flow .box .bl{font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.flow .box .bv{font-size:18px;font-weight:800;margin-top:3px;letter-spacing:-.5px}
+.flow .op{font-size:22px;font-weight:800;color:var(--roxo-cl);flex-shrink:0}
+.b-total .bv{color:var(--roxo)} .b-deliv .bv{color:var(--deliv)} .b-salao .bv{color:var(--salao)}
+
+/* delivery panel */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.funil{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.fstep{position:relative;background:var(--bg);border-radius:9px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.fstep .fbar{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,rgba(124,92,214,.16),rgba(124,92,214,.05))}
+.fstep .fl{font-size:13px;font-weight:600;z-index:1}
+.fstep .fv{font-size:15px;font-weight:800;z-index:1;color:var(--deliv)}
+
+/* tabelas */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--txt2);font-weight:700;padding:0 8px 9px;border-bottom:1.5px solid var(--linha)}
+.tbl th.num,.tbl td.num{text-align:right}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--linha)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .nm{font-weight:600}
+.tbl .v{font-weight:800;color:var(--txt)}
+.tbl .rk{display:inline-flex;width:21px;height:21px;border-radius:6px;background:var(--bg);color:var(--roxo-cl);font-weight:800;font-size:11px;align-items:center;justify-content:center;margin-right:9px}
+.tbl tr:nth-child(1) .rk{background:var(--roxo);color:#fff}
+.bar-cell{position:relative}
+.bar-cell .mini{height:5px;border-radius:3px;background:var(--deliv);margin-top:4px}
+
+/* footer */
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--linha);font-size:11.5px;color:var(--txt2);text-align:center;line-height:1.7}
+footer b{color:var(--roxo-cl)}
+@media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div><small>Grupo Ragga · Inteligência Financeira</small><strong>Robs · Lanches Prensados</strong></div>
+    </div>
+    <h1>Vendas Salão × Delivery</h1>
+    <div class="sub">Análise mensal · <b id="periodo"></b> · Londrina/PR</div>
+    <div class="tags" id="tags"></div>
+  </div>
+</header>
+<div class="wrap">
+
+  <div class="aviso">
+    <span class="ic">⚠️</span>
+    <div>Os dois relatórios enviados (cardápio iFood + vendas por data) referem-se a <b>abril/2026 (01/04 a 30/04)</b>, não a maio. A análise abaixo reflete o período <b>real dos arquivos</b>. Se o objetivo era maio, basta reexportar os dois relatórios no mês correto que eu refaço com a mesma estrutura.</div>
+  </div>
+
+  <section>
+    <div class="s-title">Visão geral</div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section>
+    <div class="s-title">Composição do faturamento</div>
+    <div class="split">
+      <div class="card">
+        <h3>Mix por canal</h3>
+        <div class="cap">% do faturamento total</div>
+        <div class="donut-wrap"><canvas id="donut"></canvas>
+          <div class="donut-center"><div class="dc-lab">Total</div><div class="dc-val" id="dcTotal"></div></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="card">
+        <h3>Faturamento por dia · abril/2026</h3>
+        <div class="cap">Total registrado no caixa (salão + delivery)</div>
+        <div class="chart-box tall"><canvas id="diaria"></canvas></div>
+      </div>
+    </div>
+    <div class="metodo">
+      <div class="mt">Como o salão foi calculado</div>
+      <div class="flow">
+        <div class="box b-total"><div class="bl">Relatório cheio (POS)</div><div class="bv" id="mTotal"></div></div>
+        <div class="op">−</div>
+        <div class="box b-deliv"><div class="bl">Delivery (iFood)</div><div class="bv" id="mDeliv"></div></div>
+        <div class="op">=</div>
+        <div class="box b-salao"><div class="bl">Salão (diferença)</div><div class="bv" id="mSalao"></div></div>
+      </div>
+      <p style="font-size:12px;color:var(--txt2);margin-top:13px">O delivery vem do GMV do relatório de cardápio do iFood (itens R$ <span id="mItens"></span> + complementos R$ <span id="mComp"></span>). O salão é obtido por diferença, conforme metodologia solicitada. O mix resultante (54,7% / 45,3%) é consistente com o histórico do Robs (~53/47).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="s-title">Sazonalidade semanal</div>
+    <div class="card">
+      <h3>Faturamento médio por dia da semana</h3>
+      <div class="cap">Identifica os dias de pico e os de menor movimento</div>
+      <div class="chart-box"><canvas id="dow"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="s-title">🛵 Delivery · iFood</div>
+    <div class="dgrid">
+      <div class="card">
+        <h3>Funil de conversão</h3>
+        <div class="cap">Da visita ao pedido concluído</div>
+        <div class="funil" id="funil"></div>
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <div style="flex:1;background:var(--bg);border-radius:10px;padding:12px;text-align:center">
+            <div style="font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Ticket médio</div>
+            <div style="font-size:20px;font-weight:800;color:var(--deliv);margin-top:2px" id="tmIf"></div>
+          </div>
+          <div style="flex:1;background:var(--bg);border-radius:10px;padding:12px;text-align:center">
+            <div style="font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Conversão</div>
+            <div style="font-size:20px;font-weight:800;color:var(--verde);margin-top:2px" id="convIf"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Top itens no delivery</h3>
+        <div class="cap">Por faturamento (R$)</div>
+        <table class="tbl"><thead><tr><th>Item</th><th class="num">Pedidos</th><th class="num">Faturamento</th></tr></thead><tbody id="topif"></tbody></table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Complementos que mais geram receita no delivery</h3>
+      <div class="cap">Oportunidade de venda casada — bebidas, batatas e adicionais</div>
+      <table class="tbl"><thead><tr><th>Complemento</th><th class="num">Pedidos</th><th class="num">Receita</th></tr></thead><tbody id="topcomp"></tbody></table>
+    </div>
+  </section>
+
+  <section>
+    <div class="s-title">🍴 Salão & cardápio total</div>
+    <div class="split">
+      <div class="card">
+        <h3>Resumo do salão</h3>
+        <div class="cap">Apurado por diferença</div>
+        <div style="background:linear-gradient(135deg,#FFF6E5,#FDEFD0);border-radius:12px;padding:20px;text-align:center;margin-bottom:14px">
+          <div style="font-size:12px;color:#8a6a1a;text-transform:uppercase;letter-spacing:1px;font-weight:700">Faturamento salão</div>
+          <div style="font-size:30px;font-weight:800;color:#9a6f10;letter-spacing:-1px" id="salaoBig"></div>
+          <div style="font-size:13px;color:#8a6a1a;margin-top:3px" id="salaoPct"></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--txt2)">O sistema de PDV não separa pedidos por canal, então o nº de pedidos e o ticket médio do salão não são extraíveis destes dois arquivos. Para isso, seria necessário o relatório de vendas por <b>tipo de venda / mesa</b> do CloudFy.</p>
+      </div>
+      <div class="card">
+        <h3>Composição por categoria de produto</h3>
+        <div class="cap">Cardápio total (salão + delivery) · participação no faturamento</div>
+        <div class="chart-box tall"><canvas id="cats"></canvas></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Top 12 produtos do cardápio</h3>
+      <div class="cap">Faturamento total no PDV · abril/2026</div>
+      <table class="tbl"><thead><tr><th>Produto</th><th class="num">Qtde</th><th class="num">Faturamento</th></tr></thead><tbody id="topprod"></tbody></table>
+    </div>
+  </section>
+
+  <footer>
+    <b>Grupo Ragga Foods</b> · Inteligência Financeira & Operacional<br>
+    Fontes: Relatório de cardápio iFood + Relatório de vendas por data (PDV) · Loja Robs · Período 01–30/04/2026<br>
+    Delivery = GMV iFood · Salão = faturamento total PDV − delivery
+  </footer>
+</div>
+
+<script>
+const D = {"periodo": "01/04/2026 a 30/04/2026", "loja": "ROBS — Lanches Prensados", "pos_total": 144157.8, "taxas": 1252.38, "delivery": 78891.1, "salao": 65266.7, "gmv_itens": 68666.14, "gmv_comp": 10224.96, "pct_delivery": 54.7, "pct_salao": 45.3, "ped_ifood": 1362, "visitas": 6568, "conv": 20.7, "tm_ifood": 57.92, "media_dia": 4805.26, "melhor_dia": {"d": "19/04", "ds": "Dom", "v": 10496.05}, "diaria": [{"d": "01/04", "ds": "Qua", "v": 3316.6}, {"d": "02/04", "ds": "Qui", "v": 7662.41}, {"d": "03/04", "ds": "Sex", "v": 4090.66}, {"d": "04/04", "ds": "Sáb", "v": 6472.34}, {"d": "05/04", "ds": "Dom", "v": 7553.08}, {"d": "06/04", "ds": "Seg", "v": 2166.26}, {"d": "07/04", "ds": "Ter", "v": 2830.71}, {"d": "08/04", "ds": "Qua", "v": 3310.51}, {"d": "09/04", "ds": "Qui", "v": 3298.17}, {"d": "10/04", "ds": "Sex", "v": 6186.5}, {"d": "11/04", "ds": "Sáb", "v": 5786.22}, {"d": "12/04", "ds": "Dom", "v": 9248.14}, {"d": "13/04", "ds": "Seg", "v": 3067.1}, {"d": "14/04", "ds": "Ter", "v": 2777.73}, {"d": "15/04", "ds": "Qua", "v": 4042.12}, {"d": "16/04", "ds": "Qui", "v": 2876.89}, {"d": "17/04", "ds": "Sex", "v": 5581.34}, {"d": "18/04", "ds": "Sáb", "v": 7710.59}, {"d": "19/04", "ds": "Dom", "v": 10496.05}, {"d": "20/04", "ds": "Seg", "v": 6039.92}, {"d": "21/04", "ds": "Ter", "v": 5034.46}, {"d": "22/04", "ds": "Qua", "v": 2337.36}, {"d": "23/04", "ds": "Qui", "v": 2190.16}, {"d": "24/04", "ds": "Sex", "v": 4438.4}, {"d": "25/04", "ds": "Sáb", "v": 5616.38}, {"d": "26/04", "ds": "Dom", "v": 6822.23}, {"d": "27/04", "ds": "Seg", "v": 2155.92}, {"d": "28/04", "ds": "Ter", "v": 2956.82}, {"d": "29/04", "ds": "Qua", "v": 3117.06}, {"d": "30/04", "ds": "Qui", "v": 4975.67}], "dow": [{"ds": "Seg", "media": 3357.3}, {"ds": "Ter", "media": 3399.93}, {"ds": "Qua", "media": 3224.73}, {"ds": "Qui", "media": 4200.66}, {"ds": "Sex", "media": 5074.23}, {"ds": "Sáb", "media": 6396.38}, {"ds": "Dom", "media": 8529.88}], "cats": [{"n": "Lanches Prensados", "v": 114357.0}, {"n": "Adicionais", "v": 11005.04}, {"n": "Refrigerantes", "v": 6718.44}, {"n": "Lanches Frios", "v": 6672.56}, {"n": "Sucos", "v": 1377.92}, {"n": "Taxas/Gorjetas", "v": 1252.38}, {"n": "Sobremesas", "v": 1122.71}, {"n": "Cervejas", "v": 1051.45}, {"n": "Águas/Engarraf.", "v": 600.3}], "topprod": [{"n": "TRIO 10 - CHEESE SALADA LANCHE PRENSADO", "v": 12999.93, "q": 517}, {"n": "TRIO 6  - DOG 3 EM 1 LANCHE PRENSADO", "v": 12005.87, "q": 343}, {"n": "TRIO 2  - DOG CHICKEN LANCHE PRENSADO", "v": 11797.32, "q": 411}, {"n": "TRIO 3 - CHICKEN DUPLO LANCHE PRENSADO", "v": 9105.07, "q": 297}, {"n": "TRIO 4  - DOG DUPLO LANCHE PRENSADO", "v": 7039.78, "q": 310}, {"n": "DOG CHICKEN LANCHE PRENSADO", "v": 4983.57, "q": 225}, {"n": "TRIO 1  - DOG LANCHE PRENSADO", "v": 4714.15, "q": 224}, {"n": "CHEESE SALADA LANCHE PRENSADO", "v": 3928.34, "q": 173}, {"n": "CHICKEN DUPLO LANCHE PRENSADO", "v": 3854.1, "q": 158}, {"n": "TRIO 11 - CHEESE BACON LANCHE PRENSADO", "v": 3727.51, "q": 101}, {"n": "TRIO 13 - X-TUDO LANCHE PRENSADO", "v": 3558.38, "q": 91}, {"n": "DOG 3 EM 1 LANCHE PRENSADO", "v": 3484.14, "q": 124}], "topif": [{"n": "Cheese Salada", "v": 11461.71, "q": 405, "p": 345}, {"n": "Dog Chicken", "v": 9463.14, "q": 296, "p": 226}, {"n": "Dog 3 em 1", "v": 8901.96, "q": 234, "p": 210}, {"n": "Chicken Duplo", "v": 7231.95, "q": 208, "p": 181}, {"n": "Dog Duplo", "v": 6471.09, "q": 236, "p": 183}, {"n": "Dog", "v": 3509.17, "q": 150, "p": 112}, {"n": "Dog Paulista", "v": 2261.77, "q": 61, "p": 51}, {"n": "X-Tudo", "v": 2232.22, "q": 45, "p": 43}, {"n": "2 pessoas - 2 Robs Duplo Burger", "v": 1944.08, "q": 34, "p": 32}, {"n": "Dog Chicken Catupiry", "v": 1798.46, "q": 41, "p": 37}], "topcomp": [{"n": "Batata Média", "v": 1975.8, "p": 161}, {"n": "Batata Grande", "v": 1452.36, "p": 93}, {"n": "Coca Cola Zero 350ml", "v": 758.56, "p": 118}, {"n": "Coca Cola 350ml", "v": 637.88, "p": 68}, {"n": "Bacon", "v": 524.21, "p": 85}, {"n": "Molho Verde", "v": 456.94, "p": 113}, {"n": "Maionese", "v": 381.92, "p": 77}, {"n": "Coca Cola 2 litros", "v": 345.87, "p": 21}]};
+const BRL = n => 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const BRLk = n => 'R$ '+(n/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'k';
+const C={roxo:'#2D204E',deliv:'#7C5CD6',salao:'#F2A93B',verde:'#3FA66A',lilas:'#8B7CB8',linha:'#EAE7F2',txt2:'#6E6788'};
+Chart.defaults.font.family="'Inter',Arial,sans-serif";
+Chart.defaults.color=C.txt2;
+
+document.getElementById('periodo').textContent=D.periodo;
+document.getElementById('tags').innerHTML=
+ `<span class="tag">Loja: <b>Robs</b></span>
+  <span class="tag"><b>30</b> dias operados</span>
+  <span class="tag">Delivery <b>${D.pct_delivery}%</b></span>
+  <span class="tag">Salão <b>${D.pct_salao}%</b></span>`;
+
+// KPIs
+document.getElementById('kpis').innerHTML=`
+ <div class="kpi k-total"><div class="lab">Faturamento total</div><div class="val">${BRL(D.pos_total)}</div><div class="sub2">média ${BRL(D.media_dia)}/dia</div></div>
+ <div class="kpi k-salao"><div class="lab">Salão</div><div class="val">${BRL(D.salao)}</div><div class="sub2">${D.pct_salao}% do total</div></div>
+ <div class="kpi k-deliv"><div class="lab">Delivery · iFood</div><div class="val">${BRL(D.delivery)}</div><div class="sub2">${D.pct_delivery}% · ${D.ped_ifood} pedidos</div></div>
+ <div class="kpi k-tm"><div class="lab">Ticket médio delivery</div><div class="val">${BRL(D.tm_ifood)}</div><div class="sub2">conversão <b>${D.conv}%</b></div></div>`;
+
+// metodo
+document.getElementById('mTotal').textContent=BRL(D.pos_total);
+document.getElementById('mDeliv').textContent=BRL(D.delivery);
+document.getElementById('mSalao').textContent=BRL(D.salao);
+document.getElementById('mItens').textContent=D.gmv_itens.toLocaleString('pt-BR',{minimumFractionDigits:2});
+document.getElementById('mComp').textContent=D.gmv_comp.toLocaleString('pt-BR',{minimumFractionDigits:2});
+document.getElementById('dcTotal').textContent=BRLk(D.pos_total);
+
+// donut
+document.getElementById('legend').innerHTML=`
+ <div class="lg"><div class="l"><span class="dot" style="background:${C.salao}"></span>Salão</div><div class="r"><div class="v">${BRL(D.salao)}</div><div class="p">${D.pct_salao}%</div></div></div>
+ <div class="lg"><div class="l"><span class="dot" style="background:${C.deliv}"></span>Delivery</div><div class="r"><div class="v">${BRL(D.delivery)}</div><div class="p">${D.pct_delivery}%</div></div></div>`;
+new Chart(document.getElementById('donut'),{type:'doughnut',data:{labels:['Salão','Delivery'],datasets:[{data:[D.salao,D.delivery],backgroundColor:[C.salao,C.deliv],borderWidth:0,cutout:'70%'}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+BRL(c.raw)}}}}});
+
+// diaria
+new Chart(document.getElementById('diaria'),{type:'bar',data:{labels:D.diaria.map(x=>x.d),datasets:[{data:D.diaria.map(x=>x.v),backgroundColor:D.diaria.map(x=>['Sáb','Dom'].includes(x.ds)?C.roxo:C.lilas),borderRadius:4,maxBarThickness:22}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>D.diaria[c[0].dataIndex].d+' ('+D.diaria[c[0].dataIndex].ds+')',label:c=>BRL(c.raw)}}},scales:{y:{ticks:{callback:v=>BRLk(v)},grid:{color:C.linha}},x:{grid:{display:false},ticks:{maxRotation:90,minRotation:90,font:{size:9}}}}}});
+
+// dow
+new Chart(document.getElementById('dow'),{type:'bar',data:{labels:D.dow.map(x=>x.ds),datasets:[{data:D.dow.map(x=>x.media),backgroundColor:D.dow.map(x=>x.media>=6000?C.roxo:x.media>=4500?C.deliv:C.lilas),borderRadius:6,maxBarThickness:54}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Média: '+BRL(c.raw)}}},scales:{y:{ticks:{callback:v=>BRLk(v)},grid:{color:C.linha}},x:{grid:{display:false}}}}});
+
+// funil
+const fmax=D.visitas;
+const steps=[['Visitas',D.visitas],['Pedidos concluídos',D.ped_ifood]];
+document.getElementById('funil').innerHTML=steps.map(s=>`<div class="fstep"><div class="fbar" style="width:${s[1]/fmax*100}%"></div><span class="fl">${s[0]}</span><span class="fv">${s[1].toLocaleString('pt-BR')}</span></div>`).join('');
+document.getElementById('tmIf').textContent=BRL(D.tm_ifood);
+document.getElementById('convIf').textContent=D.conv+'%';
+
+// top ifood
+const ifmax=Math.max(...D.topif.map(x=>x.v));
+document.getElementById('topif').innerHTML=D.topif.map((x,i)=>`<tr><td class="nm bar-cell"><span class="rk">${i+1}</span>${x.n}<div class="mini" style="width:${x.v/ifmax*100}%"></div></td><td class="num">${x.p}</td><td class="num v">${BRL(x.v)}</td></tr>`).join('');
+
+// complementos
+document.getElementById('topcomp').innerHTML=D.topcomp.map((x,i)=>`<tr><td class="nm"><span class="rk">${i+1}</span>${x.n}</td><td class="num">${x.p}</td><td class="num v">${BRL(x.v)}</td></tr>`).join('');
+
+// salao
+document.getElementById('salaoBig').textContent=BRL(D.salao);
+document.getElementById('salaoPct').textContent=D.pct_salao+'% do faturamento total';
+
+// cats
+const cc=D.cats.filter(x=>x.n!=='Taxas/Gorjetas');
+new Chart(document.getElementById('cats'),{type:'bar',data:{labels:cc.map(x=>x.n),datasets:[{data:cc.map(x=>x.v),backgroundColor:C.roxo,borderRadius:5,maxBarThickness:26}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>BRL(c.raw)+' ('+(c.raw/D.pos_total*100).toFixed(1)+'%)'}}},scales:{x:{ticks:{callback:v=>BRLk(v)},grid:{color:C.linha}},y:{grid:{display:false},ticks:{font:{size:11.5}}}}}});
+
+// top prod
+const pmax=Math.max(...D.topprod.map(x=>x.v));
+document.getElementById('topprod').innerHTML=D.topprod.map((x,i)=>`<tr><td class="nm bar-cell"><span class="rk">${i+1}</span>${x.n}<div class="mini" style="width:${x.v/pmax*100}%;background:${C.roxo}"></div></td><td class="num">${x.q}</td><td class="num v">${BRL(x.v)}</td></tr>`).join('');
+</script>
+</body>
+</html>
