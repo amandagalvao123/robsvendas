@@ -38,16 +38,21 @@
   .meses{display:flex;align-items:flex-end;justify-content:space-around;gap:14px;margin-top:18px;height:195px}
   .mes{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;height:100%}
   .mes .valor{font-size:13.5px;font-weight:800;color:var(--roxo);margin-bottom:5px;white-space:nowrap}
-  .mes .barra{width:100%;max-width:74px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#6A5699,var(--roxo))}
-  .mes.pico .barra{background:linear-gradient(180deg,var(--mostarda),var(--mostarda-esc));box-shadow:0 4px 14px rgba(232,169,61,.4)}
   .mes .rotulo{font-size:12.5px;font-weight:700;margin-top:8px}
   .mes .qt{font-size:11px;color:var(--muted)}
   .delta{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-top:5px;white-space:nowrap}
   .delta.up{background:#E4F5EC;color:var(--verde)}
   .delta.down{background:#FBEAE7;color:var(--vermelho)}
   .delta.neutro{background:var(--bg);color:var(--muted)}
+  .pilha{width:100%;max-width:74px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:9px 9px 4px 4px;overflow:hidden}
+  .pilha i{display:block;width:100%}
+  .seg-lan{background:linear-gradient(180deg,#6A5699,var(--roxo))}
+  .seg-out{background:var(--mostarda);opacity:.85}
+  .mes.pico .pilha{box-shadow:0 4px 14px rgba(232,169,61,.4)}
+  .leg-fat{display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .leg-fat span{display:inline-flex;align-items:center;gap:6px}
+  .leg-fat i{width:11px;height:11px;border-radius:3px;display:inline-block}
 
-  /* DESTAQUES SUBLINHADOS */
   .sub-item{margin-top:16px;padding-top:4px}
   .sub-item:first-of-type{margin-top:10px}
   .sub-nome{display:inline;font-size:16px;font-weight:800;background:linear-gradient(transparent 55%, #FBE29B 55%);padding:0 4px}
@@ -59,20 +64,19 @@
   .mini-tab td:first-child{text-align:left;font-weight:600}
   .mini-tab tr.tt td{font-weight:800;color:var(--roxo);background:#FBF6E8}
 
-  /* TABELA MESTRE */
   .scroll{overflow-x:auto;margin-top:12px;border:1px solid var(--linha);border-radius:12px}
   .mestre{width:100%;border-collapse:collapse;font-size:11.5px;min-width:470px}
   .mestre th{background:var(--roxo);color:#fff;font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;padding:9px 9px;text-align:right;white-space:nowrap}
-  .mestre th:first-child{text-align:left;border-radius:0}
+  .mestre th:first-child{text-align:left}
   .mestre td{padding:8px 9px;border-top:1px solid var(--linha);text-align:right;white-space:nowrap}
-  .mestre td:first-child{text-align:left;font-weight:600;white-space:normal;min-width:130px}
+  .mestre td:first-child{text-align:left;font-weight:600;white-space:normal;min-width:120px}
   .cmv{font-weight:800;border-radius:6px;padding:2px 6px;font-size:10.5px}
   .cmv.ok{background:#E4F5EC;color:var(--verde)}
   .cmv.medio{background:#FBF3E0;color:var(--ambar)}
   .cmv.alto{background:#FBEAE7;color:var(--vermelho)}
   .mestre tr.sec td{background:var(--bg);font-weight:800;color:var(--roxo);font-size:10px;text-transform:uppercase;letter-spacing:1px;text-align:left}
+  .desc{color:var(--vermelho);font-weight:700;font-size:10px}
 
-  /* METADINHA */
   .meta-head{background:linear-gradient(150deg,var(--mostarda) 0%,var(--mostarda-esc) 100%);border-radius:16px;padding:18px 16px;margin-top:14px;color:#3A2A08}
   .meta-head h2{font-size:18px;font-weight:800}
   .meta-head p{font-size:12.5px;margin-top:4px;line-height:1.5}
@@ -95,7 +99,6 @@
   .addons div{font-size:12.5px;margin-top:6px;display:flex;justify-content:space-between}
   .addons div span:last-child{font-weight:800;color:var(--roxo)}
 
-  /* COMBO FAMILIA */
   .familia{background:linear-gradient(150deg,var(--roxo) 0%,var(--roxo-esc) 100%);border-radius:16px;padding:18px 16px;margin-top:14px;color:#fff}
   .familia h2{font-size:17px;font-weight:800;color:#fff}
   .familia .itens{font-size:13px;margin-top:8px;line-height:1.7;color:#DDD4F0}
@@ -116,7 +119,7 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">Grupo Ragga · CloudFy + Fichas Jul/26</div>
+    <div class="eyebrow">Grupo Ragga · CloudFy + Fichas Jul/26 + Cardápio físico</div>
     <h1>Rob's · Vendas & Precificação 🍔</h1>
     <div class="periodo">Abril – Junho 2026 · foco em lanches</div>
     <div class="chip"><span class="dot"></span> Rob's · Centro / Palhano</div>
@@ -124,52 +127,56 @@
 
   <div class="kpis">
     <div class="kpi destaque">
+      <div class="lbl">Faturamento total 3M</div>
+      <div class="val">R$ 406.895</div>
+      <div class="sub">produtos · sem taxas e gorjetas</div>
+    </div>
+    <div class="kpi">
       <div class="lbl">Lanches 3M</div>
       <div class="val">R$ 345.227</div>
-      <div class="sub">12.447 lanches vendidos</div>
+      <div class="sub">84,8% do faturamento · 12.447 un</div>
     </div>
     <div class="kpi">
       <div class="lbl">Junho vs maio</div>
-      <div class="val" style="color:var(--vermelho)">▼ −19,4%</div>
-      <div class="sub">inverno bateu no prensado</div>
+      <div class="val" style="color:var(--vermelho)">▼ −18,6%</div>
+      <div class="sub">loja total · lanches: −19,4%</div>
     </div>
     <div class="kpi">
-      <div class="lbl">Campeão</div>
-      <div class="val" style="font-size:15px">Trio 10 · X-Salada</div>
-      <div class="sub">R$ 38,4k · 1.566 un</div>
-    </div>
-    <div class="kpi">
-      <div class="lbl">CMV avulso × trio</div>
-      <div class="val">24% × 44%</div>
-      <div class="sub">trio promocionado come margem</div>
+      <div class="lbl">CMV de cardápio</div>
+      <div class="val">25% × 32%</div>
+      <div class="sub">avulso × trio · promo iFood leva trio a 53%</div>
     </div>
   </div>
 
   <!-- MÊS A MÊS -->
   <div class="card">
-    <h2>Lanches mês a mês <span class="tag">R$ · unidades</span></h2>
+    <h2>Faturamento mês a mês <span class="tag">loja completa · R$</span></h2>
     <div class="meses">
       <div class="mes">
-        <div class="valor">R$ 121.030</div>
-        <div class="barra" style="height:132px"></div>
+        <div class="valor">R$ 142.905</div>
+        <div class="pilha" style="height:137px"><i class="seg-out" style="height:21px"></i><i class="seg-lan" style="height:116px"></i></div>
         <div class="rotulo">Abril</div>
-        <div class="qt">4.394 un</div>
+        <div class="qt">🍔 lanches 121.030</div>
         <div class="delta neutro">base</div>
       </div>
       <div class="mes pico">
-        <div class="valor">R$ 124.155</div>
-        <div class="barra" style="height:136px"></div>
+        <div class="valor">R$ 145.564</div>
+        <div class="pilha" style="height:140px"><i class="seg-out" style="height:21px"></i><i class="seg-lan" style="height:119px"></i></div>
         <div class="rotulo">Maio</div>
-        <div class="qt">4.397 un</div>
-        <div class="delta up">▲ +2,6%</div>
+        <div class="qt">🍔 lanches 124.155</div>
+        <div class="delta up">▲ +1,9%</div>
       </div>
       <div class="mes">
-        <div class="valor">R$ 100.042</div>
-        <div class="barra" style="height:109px"></div>
+        <div class="valor">R$ 118.425</div>
+        <div class="pilha" style="height:114px"><i class="seg-out" style="height:18px"></i><i class="seg-lan" style="height:96px"></i></div>
         <div class="rotulo">Junho</div>
-        <div class="qt">3.656 un</div>
-        <div class="delta down">▼ −19,4%</div>
+        <div class="qt">🍔 lanches 100.042</div>
+        <div class="delta down">▼ −18,6%</div>
       </div>
+    </div>
+    <div class="leg-fat">
+      <span><i style="background:var(--roxo)"></i> Lanches (84,8%)</span>
+      <span><i style="background:var(--mostarda)"></i> Bebidas, adicionais & outros</span>
     </div>
   </div>
 
@@ -179,7 +186,7 @@
 
     <div class="sub-item">
       <span class="sub-nome">X-SALADA (Cheese Salada)</span>
-      <div class="sub-meta">Cardápio R$ 23,10 · custo ficha R$ 5,62 · CMV 24% no avulso — o carro-chefe da casa</div>
+      <div class="sub-meta">Cardápio R$ 22,85 · custo ficha R$ 5,62 · CMV 25% — o carro-chefe da casa</div>
       <table class="mini-tab">
         <tr><th>Formato</th><th>Abr</th><th>Mai</th><th>Jun</th><th>3M</th></tr>
         <tr><td>Avulso (un)</td><td>173</td><td>162</td><td>118</td><td>453</td></tr>
@@ -190,7 +197,7 @@
 
     <div class="sub-item">
       <span class="sub-nome">3 EM 1 (Dog 3 em 1)</span>
-      <div class="sub-meta">Cardápio R$ 27,58 · custo ficha R$ 6,45 · CMV 23% no avulso — vice de vendas</div>
+      <div class="sub-meta">Cardápio R$ 26,95 · custo ficha R$ 6,45 · CMV 24% — vice de vendas</div>
       <table class="mini-tab">
         <tr><th>Formato</th><th>Abr</th><th>Mai</th><th>Jun</th><th>3M</th></tr>
         <tr><td>Avulso (un)</td><td>124</td><td>137</td><td>96</td><td>357</td></tr>
@@ -201,7 +208,7 @@
 
     <div class="sub-item">
       <span class="sub-nome">5 EM 1</span>
-      <div class="sub-meta">Cardápio R$ 34,95 · custo R$ 9,58 (3 em 1 + queijo + bacon) · CMV 27% — vende pouco, margem excelente</div>
+      <div class="sub-meta">Cardápio R$ 34,95 (produto só no sistema) · custo R$ 9,58 (3 em 1 + queijo + bacon) · CMV 27%</div>
       <table class="mini-tab">
         <tr><th>Formato</th><th>Abr</th><th>Mai</th><th>Jun</th><th>3M</th></tr>
         <tr><td>Avulso (un)</td><td>3</td><td>6</td><td>5</td><td>14</td></tr>
@@ -213,56 +220,56 @@
 
   <!-- TABELA MESTRE -->
   <div class="card">
-    <h2>Vendas × cardápio × custo <span class="tag">3M · ficha jul/26</span></h2>
+    <h2>Vendas × cardápio × custo <span class="tag">3M</span></h2>
     <div class="scroll">
       <table class="mestre">
-        <tr><th>Produto</th><th>Un 3M</th><th>R$ 3M</th><th>Cardápio*</th><th>Custo</th><th>CMV</th></tr>
+        <tr><th>Produto</th><th>Un 3M</th><th>R$ 3M</th><th>Cardápio</th><th>Custo</th><th>CMV</th></tr>
         <tr class="sec"><td colspan="6">Lanches avulsos (hambúrguer)</td></tr>
-        <tr><td>X-Salada (Cheese Salada)</td><td>453</td><td>10.427</td><td>23,10</td><td>5,62</td><td><span class="cmv ok">24%</span></td></tr>
-        <tr><td>X-Burger (Cheese Burger)</td><td>221</td><td>4.476</td><td>20,07</td><td>5,42</td><td><span class="cmv ok">27%</span></td></tr>
-        <tr><td>X-Burger Bacon (Cheese Bacon)</td><td>175</td><td>4.949</td><td>27,60</td><td>7,74</td><td><span class="cmv ok">28%</span></td></tr>
-        <tr><td>Chicken Burger</td><td>142</td><td>3.770</td><td>26,08</td><td>5,97</td><td><span class="cmv ok">23%</span></td></tr>
-        <tr><td>Egg Burger</td><td>124</td><td>3.215</td><td>25,53</td><td>6,12</td><td><span class="cmv ok">24%</span></td></tr>
-        <tr><td>Bacon Cheddar</td><td>101</td><td>2.669</td><td>26,75</td><td>6,00</td><td><span class="cmv ok">22%</span></td></tr>
-        <tr><td>X-Tudo</td><td>150</td><td>4.579</td><td>30,07</td><td>10,30</td><td><span class="cmv medio">34%</span></td></tr>
+        <tr><td>X-Salada (Cheese Salada)</td><td>453</td><td>10.427</td><td>22,85</td><td>5,62</td><td><span class="cmv ok">25%</span></td></tr>
+        <tr><td>X-Burger (Cheese Burger)</td><td>221</td><td>4.476</td><td>19,95</td><td>5,42</td><td><span class="cmv ok">27%</span></td></tr>
+        <tr><td>X-Burger Bacon (Cheese Bacon)</td><td>175</td><td>4.949</td><td>27,45</td><td>7,74</td><td><span class="cmv ok">28%</span></td></tr>
+        <tr><td>Chicken Burger</td><td>142</td><td>3.770</td><td>25,85</td><td>5,97</td><td><span class="cmv ok">23%</span></td></tr>
+        <tr><td>Egg Burger</td><td>124</td><td>3.215</td><td>25,15</td><td>6,12</td><td><span class="cmv ok">24%</span></td></tr>
+        <tr><td>Bacon Cheddar</td><td>101</td><td>2.669</td><td>25,75</td><td>6,00</td><td><span class="cmv ok">23%</span></td></tr>
+        <tr><td>X-Tudo</td><td>150</td><td>4.579</td><td>29,35</td><td>10,30</td><td><span class="cmv medio">35%</span></td></tr>
         <tr><td>5 em 1</td><td>14</td><td>489</td><td>34,95</td><td>9,58</td><td><span class="cmv ok">27%</span></td></tr>
         <tr class="sec"><td colspan="6">Trios mais vendidos</td></tr>
-        <tr><td>Trio 10 · X-Salada</td><td>1.566</td><td>38.441</td><td>23,12</td><td>12,22</td><td><span class="cmv alto">53%</span></td></tr>
-        <tr><td>Trio 6 · Dog 3 em 1</td><td>1.059</td><td>35.938</td><td>32,08</td><td>13,06</td><td><span class="cmv medio">41%</span></td></tr>
-        <tr><td>Trio 2 · Dog Chicken</td><td>1.215</td><td>34.380</td><td>27,24</td><td>10,25</td><td><span class="cmv medio">38%</span></td></tr>
-        <tr><td>Trio 3 · Chicken Duplo</td><td>842</td><td>25.550</td><td>29,60</td><td>10,73</td><td><span class="cmv medio">36%</span></td></tr>
-        <tr><td>Trio 11 · X-Burger Bacon</td><td>294</td><td>10.888</td><td>36,25</td><td>14,34</td><td><span class="cmv medio">40%</span></td></tr>
+        <tr><td>Trio 10 · X-Salada</td><td>1.566</td><td>38.441</td><td>35,85</td><td>12,22</td><td><span class="cmv medio">34%</span></td></tr>
+        <tr><td>Trio 6 · Dog 3 em 1</td><td>1.059</td><td>35.938</td><td>39,95</td><td>13,06</td><td><span class="cmv medio">33%</span></td></tr>
+        <tr><td>Trio 2 · Dog Chicken</td><td>1.215</td><td>34.380</td><td>34,95</td><td>10,25</td><td><span class="cmv ok">29%</span></td></tr>
+        <tr><td>Trio 3 · Chicken Duplo</td><td>842</td><td>25.550</td><td>36,85</td><td>10,73</td><td><span class="cmv ok">29%</span></td></tr>
+        <tr><td>Trio 11 · X-Burger Bacon</td><td>294</td><td>10.888</td><td>40,75</td><td>14,34</td><td><span class="cmv medio">35%</span></td></tr>
         <tr class="sec"><td colspan="6">Acompanhamentos & bebidas</td></tr>
-        <tr><td>Batata Frita Média</td><td>717</td><td>7.654</td><td>10,71</td><td>3,31</td><td><span class="cmv medio">31%</span></td></tr>
-        <tr><td>Batata Frita Grande</td><td>408</td><td>5.690</td><td>14,26</td><td>3,88</td><td><span class="cmv ok">27%</span></td></tr>
-        <tr><td>Coca-Cola Lata 350ml</td><td>324</td><td>2.339</td><td>6,68</td><td>2,98</td><td><span class="cmv medio">45%</span></td></tr>
-        <tr><td>Coca Zero Lata 350ml</td><td>488</td><td>3.070</td><td>6,29</td><td>2,99</td><td><span class="cmv medio">48%</span></td></tr>
-        <tr><td>Coca-Cola 2 Litros</td><td>175</td><td>2.582</td><td>14,33</td><td>9,42</td><td><span class="cmv alto">66%</span></td></tr>
-        <tr><td>Coca Zero 2 Litros</td><td>162</td><td>2.414</td><td>14,90</td><td>9,44</td><td><span class="cmv alto">63%</span></td></tr>
+        <tr><td>Batata Frita Média</td><td>717</td><td>7.654</td><td>8,95</td><td>3,31</td><td><span class="cmv medio">37%</span></td></tr>
+        <tr><td>Batata Frita Grande</td><td>408</td><td>5.690</td><td>11,95</td><td>3,88</td><td><span class="cmv medio">32%</span></td></tr>
+        <tr><td>Coca-Cola Lata 350ml</td><td>324</td><td>2.339</td><td>6,68*</td><td>2,98</td><td><span class="cmv medio">45%</span></td></tr>
+        <tr><td>Coca Zero Lata 350ml</td><td>488</td><td>3.070</td><td>6,29*</td><td>2,99</td><td><span class="cmv medio">48%</span></td></tr>
+        <tr><td>Coca-Cola 2 Litros</td><td>175</td><td>2.582</td><td>14,33*</td><td>9,42</td><td><span class="cmv alto">66%</span></td></tr>
+        <tr><td>Coca Zero 2 Litros</td><td>162</td><td>2.414</td><td>14,90*</td><td>9,44</td><td><span class="cmv alto">63%</span></td></tr>
       </table>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-top:10px">*Preço praticado = média ponderada de junho (mistura canais e promos). Custo = ficha técnica julho/26. CMV = custo ÷ preço. 🟢 até 30% · 🟡 30–50% · 🔴 acima de 50%. Custo do 5 em 1 = 3 em 1 + queijo + bacon (ficha oficial pendente de cadastro).</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:10px">Cardápio = tabela da loja física (arte jul/26); *bebidas e 5 em 1 pelo preço do sistema (CloudFy) até vir a página. CMV = custo ÷ cardápio. 🟢 até 30% · 🟡 30–50% · 🔴 acima de 50%. Nos trios, o desconto promocional dentro do iFood derruba o preço médio realizado (detalhe na leitura rápida) — e a comissão do app incide sobre o valor já promocionado. Custo do 5 em 1 = 3 em 1 + queijo + bacon (ficha oficial pendente).</p>
   </div>
 
   <!-- METADINHA DO DIA -->
   <div class="meta-head">
     <h2>🔖 Metadinha do Dia — sugestão</h2>
-    <p>Um lanche de hambúrguer por dia com <b>preço de gancho</b>, pra girar volume no canal próprio e criar hábito fora do iFood. Preços calculados sobre a ficha de julho.</p>
+    <p>Um lanche de hambúrguer por dia com <b>preço de gancho</b>. Hoje o desconto já existe — só que dentro do iFood, pagando comissão por cima. A Metadinha migra esse apetite de promo pro canal próprio. Preços "de" = cardápio físico; custos = ficha de julho.</p>
     <div class="canais">
       <span>✓ Delivery direto</span><span>✓ WhatsApp</span><span>✓ Loja física</span><span>✓ Retirada</span><span class="nao">✗ iFood</span>
     </div>
   </div>
 
-  <div class="dia-card"><div class="d"><b>SEG</b><span>dia 1</span></div><div class="info"><b>X-Burger</b><small>custo 5,42 · CMV na promo 42%</small></div><div class="preco"><div class="de">de 20,07</div><div class="por">R$ 12,90</div><div class="cm">margem R$ 7,48/un</div></div></div>
-  <div class="dia-card"><div class="d"><b>TER</b><span>dia 2</span></div><div class="info"><b>Chicken Burger</b><small>custo 5,97 · CMV na promo 43%</small></div><div class="preco"><div class="de">de 26,08</div><div class="por">R$ 13,90</div><div class="cm">margem R$ 7,93/un</div></div></div>
-  <div class="dia-card"><div class="d"><b>QUA</b><span>dia 3</span></div><div class="info"><b>X-Salada</b> ⭐<small>campeão puxando o meio de semana · CMV 40%</small></div><div class="preco"><div class="de">de 23,10</div><div class="por">R$ 13,90</div><div class="cm">margem R$ 8,28/un</div></div></div>
-  <div class="dia-card"><div class="d"><b>QUI</b><span>dia 4</span></div><div class="info"><b>Egg Burger</b><small>custo 6,12 · CMV na promo 44%</small></div><div class="preco"><div class="de">de 25,53</div><div class="por">R$ 13,90</div><div class="cm">margem R$ 7,78/un</div></div></div>
-  <div class="dia-card"><div class="d"><b>SEX</b><span>dia 5</span></div><div class="info"><b>Bacon Cheddar</b><small>custo 6,00 · CMV na promo 40%</small></div><div class="preco"><div class="de">de 26,75</div><div class="por">R$ 14,90</div><div class="cm">margem R$ 8,90/un</div></div></div>
-  <div class="dia-card"><div class="d"><b>SÁB</b><span>dia 6</span></div><div class="info"><b>X-Burger Bacon</b><small>sábado forte pede o bacon · CMV 46%</small></div><div class="preco"><div class="de">de 27,60</div><div class="por">R$ 16,90</div><div class="cm">margem R$ 9,16/un</div></div></div>
+  <div class="dia-card"><div class="d"><b>SEG</b><span>dia 1</span></div><div class="info"><b>X-Burger</b><small>custo 5,42 · CMV na promo 42% · desconto 35%</small></div><div class="preco"><div class="de">de 19,95</div><div class="por">R$ 12,90</div><div class="cm">margem R$ 7,48/un</div></div></div>
+  <div class="dia-card"><div class="d"><b>TER</b><span>dia 2</span></div><div class="info"><b>Chicken Burger</b><small>custo 5,97 · CMV na promo 43% · desconto 46%</small></div><div class="preco"><div class="de">de 25,85</div><div class="por">R$ 13,90</div><div class="cm">margem R$ 7,93/un</div></div></div>
+  <div class="dia-card"><div class="d"><b>QUA</b><span>dia 3</span></div><div class="info"><b>X-Salada</b> ⭐<small>campeão puxando o meio de semana · CMV 40% · desc. 39%</small></div><div class="preco"><div class="de">de 22,85</div><div class="por">R$ 13,90</div><div class="cm">margem R$ 8,28/un</div></div></div>
+  <div class="dia-card"><div class="d"><b>QUI</b><span>dia 4</span></div><div class="info"><b>Egg Burger</b><small>custo 6,12 · CMV na promo 44% · desconto 45%</small></div><div class="preco"><div class="de">de 25,15</div><div class="por">R$ 13,90</div><div class="cm">margem R$ 7,78/un</div></div></div>
+  <div class="dia-card"><div class="d"><b>SEX</b><span>dia 5</span></div><div class="info"><b>Bacon Cheddar</b><small>custo 6,00 · CMV na promo 40% · desconto 42%</small></div><div class="preco"><div class="de">de 25,75</div><div class="por">R$ 14,90</div><div class="cm">margem R$ 8,90/un</div></div></div>
+  <div class="dia-card"><div class="d"><b>SÁB</b><span>dia 6</span></div><div class="info"><b>X-Burger Bacon</b><small>sábado forte pede o bacon · CMV 46% · desc. 38%</small></div><div class="preco"><div class="de">de 27,45</div><div class="por">R$ 16,90</div><div class="cm">margem R$ 9,16/un</div></div></div>
 
   <div class="addons">
     <b>Turbina a Metadinha (upsell)</b>
-    <div><span>+ Batata Frita Média (custo 3,31)</span><span>R$ 8,90 · CMV 37%</span></div>
+    <div><span>+ Batata Frita Média (cardápio 8,95 · custo 3,31)</span><span>R$ 7,90 · CMV 42%</span></div>
     <div><span>+ Refri Lata 350ml (custo ~2,98)</span><span>R$ 6,50 · CMV 46%</span></div>
     <div><span>+ Coca 2 Litros (custo 9,42)</span><span>R$ 15,90 · CMV 59%</span></div>
   </div>
@@ -272,28 +279,29 @@
     <h2>👨‍👩‍👧‍👦 Combo Família Rob's — sugestão</h2>
     <div class="itens">🍔 X-Salada + 🍔 Chicken Burger + 🍟 Batata Grande + 🥤 Coca 2 Litros</div>
     <div class="linha-preco">
-      <span class="pv">separado: R$ 77,77</span>
+      <span class="pv">separado: R$ 74,98*</span>
       <span class="ps">R$ 59,90</span>
-      <span class="econ">cliente economiza R$ 17,87</span>
+      <span class="econ">cliente economiza R$ 15,08</span>
     </div>
-    <div class="det">Custo total ficha: R$ 24,89 → <b>CMV 41,6%</b> · margem R$ 35,01 por combo.<br>Versão conservadora: R$ 64,90 (CMV 38,4%). A Coca 2L entra como completadora — margem real vem dos lanches. Mesmos canais da Metadinha (sem iFood).</div>
+    <div class="det">Custo total ficha: R$ 24,89 → <b>CMV 41,6%</b> · margem R$ 35,01 por combo.<br>Versão conservadora: R$ 64,90 (CMV 38,4%). *Coca 2L pelo preço praticado (página de bebidas do cardápio pendente). A 2L entra como completadora — margem real vem dos lanches. Mesmos canais da Metadinha (sem iFood).</div>
   </div>
 
   <!-- INSIGHTS -->
   <div class="card">
     <h2>Leitura rápida</h2>
     <ul class="insights">
-      <li><b>Junho caiu 19,4%</b> nos lanches (124,2k → 100,0k) — mesmo padrão de inverno do açaí. A Metadinha seg–sáb ataca exatamente isso: tráfego em dia fraco, no canal sem taxa.</li>
-      <li><b>Avulsos têm margem excelente</b> (CMV 21–28%), mas <b>os trios rodam a 36–53%</b>. O Trio 10, campeão absoluto, está a 53% de CMV — vale conferir se o preço promocional dele não passou do ponto.</li>
+      <li><b>Junho caiu 18,6%</b> na loja (145,6k → 118,4k) e 19,4% nos lanches — padrão de inverno. A Metadinha seg–sáb ataca exatamente isso: tráfego em dia fraco, no canal sem taxa.</li>
+      <li><b>O cardápio de tabela é saudável</b> (avulsos CMV 22–28%, trios 29–35%). O problema está no <b>desconto promocional dentro do iFood</b>: os trios saem em média 11% a 35% abaixo da tabela, jogando o CMV real para 36–53%. Nos avulsos, sem promo, o praticado bate com a tabela.</li>
+      <li><b>Trio 10, o campeão, é o caso extremo:</b> tabela R$ 35,85 (CMV 34%, ok), mas praticado médio de R$ 23,12 — <b>desconto promocional de 35% dentro do iFood</b> que leva o CMV real a 53%. E como a comissão do app incide por cima do valor já promocionado, estimando ~25% sobra ≈ R$ 5 de margem por trio antes das demais despesas. A promo passou do ponto, não o preço.</li>
       <li><b>X-Salada e 3 em 1 são metade do jogo:</b> juntos, R$ 94,8k no trimestre (27% de todos os lanches). Os dois caíram ~19% em junho, junto com a casa.</li>
-      <li><b>5 em 1 é aposta escondida:</b> só 22 un no tri, mas dobrou de abril pra junho e roda a CMV 27% — na faixa dos melhores avulsos. Colocar ele visível no cardápio custa zero.</li>
+      <li><b>5 em 1 é aposta escondida:</b> só 22 un no tri, dobrou de abril pra junho, CMV 27%. Hoje é produto só de sistema (cardápio R$ 34,95 no CloudFy) — se a ideia for vender mais, dar visibilidade custa zero.</li>
       <li><b>Coca 2L vendida avulsa quase não deixa margem</b> (CMV 66%). Sugestão: só empurrar 2L dentro de combo, e lata como upsell padrão.</li>
-      <li><b>Metadinha proposta:</b> preços R$ 12,90–16,90 (40–46% de desconto médio), CMV promo de 40–46% — sustentável porque o canal direto não paga os ~25% do iFood.</li>
+      <li><b>Metadinha proposta:</b> preços R$ 12,90–16,90 (35–46% off a tabela), CMV promo 40–46% — sustentável porque o canal direto não paga os ~25% do iFood.</li>
     </ul>
   </div>
 
   <footer>
-    Grupo Ragga Foods · Rob's Centro/Palhano · Fontes: CloudFy (vendas por data) + Fichas técnicas jul/26<br>
+    Grupo Ragga Foods · Rob's Centro/Palhano · Fontes: CloudFy (vendas por data) + Fichas técnicas jul/26 + Cardápio físico (arte 36x26)<br>
     Gerado em 14/07/2026 · valores em R$ · preços sugeridos = proposta para validação
   </footer>
 
